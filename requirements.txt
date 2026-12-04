@@ -6,7 +6,7 @@ streamlit==1.68.0
 reportlab==5.0.1
 matplotlib==3.11.2
 networkx==3.7
-pillow==13.0.0.post1
+pillow==13.0.0
 python-dotenv==1.2.3
 Faker==40.69.0
 
