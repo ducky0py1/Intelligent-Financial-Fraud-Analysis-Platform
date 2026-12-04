@@ -1,0 +1,16 @@
+# Dépendances d'exécution (versions figées, testées avec Python 3.13)
+pymongo==4.20.2
+neo4j>=5.20          # driver Neo4j (Membre B) - non installé dans l'environnement de test de A
+pandas==3.0.5
+streamlit==1.68.0
+reportlab==5.0.1
+matplotlib==3.11.2
+networkx==3.7
+pillow==13.0.0.post1
+python-dotenv==1.2.3
+Faker==40.69.0
+
+# Développement et tests
+pytest==9.1.1
+pypdf==6.17.0
+mongomock==4.3.0     # MongoDB simulé en mémoire pour les tests unitaires
