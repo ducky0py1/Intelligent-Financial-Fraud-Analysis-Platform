@@ -1,0 +1,224 @@
+[
+ {
+  "scenario_id": "S-R1-positive",
+  "rule": "R1",
+  "expected_alert": true,
+  "entity": "DEV900",
+  "description": "4 comptes distincts sur l'appareil DEV900",
+  "transaction_ids": [
+   "TRX0039",
+   "TRX0057",
+   "TRX0072",
+   "TRX0080",
+   "TRX0093",
+   "TRX0110",
+   "TRX0114",
+   "TRX0128",
+   "TRX0130",
+   "TRX0132",
+   "TRX0139",
+   "TRX0165"
+  ],
+  "accounts": [
+   "ACC101",
+   "ACC102",
+   "ACC103",
+   "ACC104"
+  ],
+  "nb_transactions": 12
+ },
+ {
+  "scenario_id": "S-R1-below",
+  "rule": "R1",
+  "expected_alert": false,
+  "entity": "DEV910",
+  "description": "2 comptes sur un appareil (sous le seuil de 3)",
+  "transaction_ids": [
+   "TRX0104",
+   "TRX0106"
+  ],
+  "accounts": [
+   "ACC111",
+   "ACC112"
+  ],
+  "nb_transactions": 2
+ },
+ {
+  "scenario_id": "S-R2-positive",
+  "rule": "R2",
+  "expected_alert": true,
+  "entity": "BEN201",
+  "description": "4 comptes vers BEN201 en moins de 24 h",
+  "transaction_ids": [
+   "TRX0197",
+   "TRX0198",
+   "TRX0200",
+   "TRX0203"
+  ],
+  "accounts": [
+   "ACC121",
+   "ACC122",
+   "ACC123",
+   "ACC124"
+  ],
+  "nb_transactions": 4
+ },
+ {
+  "scenario_id": "S-R2-spread",
+  "rule": "R2",
+  "expected_alert": false,
+  "entity": "BEN202",
+  "description": "4 comptes vers BEN202 mais espacés de plus de 24 h",
+  "transaction_ids": [
+   "TRX0201",
+   "TRX0228",
+   "TRX0251",
+   "TRX0270"
+  ],
+  "accounts": [
+   "ACC125",
+   "ACC126",
+   "ACC127",
+   "ACC128"
+  ],
+  "nb_transactions": 4
+ },
+ {
+  "scenario_id": "S-R2-below",
+  "rule": "R2",
+  "expected_alert": false,
+  "entity": "BEN204",
+  "description": "2 comptes vers BEN204 (sous le seuil de 3)",
+  "transaction_ids": [
+   "TRX0204",
+   "TRX0205"
+  ],
+  "accounts": [
+   "ACC181",
+   "ACC182"
+  ],
+  "nb_transactions": 2
+ },
+ {
+  "scenario_id": "S-PDF-long",
+  "rule": "R2",
+  "expected_alert": true,
+  "entity": "BEN203",
+  "description": "12 comptes vers BEN203, 28 transactions (pagination PDF)",
+  "transaction_ids": [
+   "TRX0326",
+   "TRX0327",
+   "TRX0328",
+   "TRX0329",
+   "TRX0330",
+   "TRX0331",
+   "TRX0332",
+   "TRX0333",
+   "TRX0334",
+   "TRX0335",
+   "TRX0338",
+   "TRX0339",
+   "TRX0340",
+   "TRX0341",
+   "TRX0342",
+   "TRX0343",
+   "TRX0344",
+   "TRX0346",
+   "TRX0347",
+   "TRX0351",
+   "TRX0354",
+   "TRX0355",
+   "TRX0356",
+   "TRX0357",
+   "TRX0358",
+   "TRX0359",
+   "TRX0360",
+   "TRX0361"
+  ],
+  "accounts": [
+   "ACC161",
+   "ACC162",
+   "ACC163",
+   "ACC164",
+   "ACC165",
+   "ACC166",
+   "ACC167",
+   "ACC168",
+   "ACC169",
+   "ACC170",
+   "ACC171",
+   "ACC172"
+  ],
+  "nb_transactions": 28
+ },
+ {
+  "scenario_id": "S-R3-positive",
+  "rule": "R3",
+  "expected_alert": true,
+  "entity": "ACC131>ACC132>ACC133>ACC134",
+  "description": "chaîne de 3 transferts en 13 h",
+  "transaction_ids": [
+   "TRX0247",
+   "TRX0252",
+   "TRX0256"
+  ],
+  "accounts": [
+   "ACC131",
+   "ACC132",
+   "ACC133"
+  ],
+  "nb_transactions": 3
+ },
+ {
+  "scenario_id": "S-R3-short",
+  "rule": "R3",
+  "expected_alert": false,
+  "entity": "ACC141>ACC142>ACC143",
+  "description": "chaîne de 2 transferts (sous le seuil de 3)",
+  "transaction_ids": [
+   "TRX0269",
+   "TRX0272"
+  ],
+  "accounts": [
+   "ACC141",
+   "ACC142"
+  ],
+  "nb_transactions": 2
+ },
+ {
+  "scenario_id": "S-R3-slow",
+  "rule": "R3",
+  "expected_alert": false,
+  "entity": "ACC151>ACC152>ACC153>ACC154",
+  "description": "chaîne de 3 transferts étalée sur 60 h",
+  "transaction_ids": [
+   "TRX0299",
+   "TRX0317",
+   "TRX0353"
+  ],
+  "accounts": [
+   "ACC151",
+   "ACC152",
+   "ACC153"
+  ],
+  "nb_transactions": 3
+ },
+ {
+  "scenario_id": "S-R3-disordered",
+  "rule": "R3",
+  "expected_alert": false,
+  "entity": "ACC191>ACC192>ACC193>ACC194",
+  "description": "chaîne dont l'ordre temporel est inversé",
+  "transaction_ids": [
+   "TRX0324",
+   "TRX0336",
+   "TRX0349"
+  ],
+  "accounts": [
+   "ACC191",
+   "ACC192",
+   "ACC193"
+  ],
+  "nb_transactions": 3
+ }
+]

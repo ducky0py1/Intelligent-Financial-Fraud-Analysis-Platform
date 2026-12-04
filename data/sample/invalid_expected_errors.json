@@ -1,0 +1,37 @@
+[
+ {
+  "line": 4,
+  "field": "sender_account",
+  "problem": "champ obligatoire manquant"
+ },
+ {
+  "line": 7,
+  "field": "amount",
+  "problem": "montant négatif"
+ },
+ {
+  "line": 10,
+  "field": "timestamp",
+  "problem": "date mal formée"
+ },
+ {
+  "line": 13,
+  "field": "currency",
+  "problem": "devise inconnue"
+ },
+ {
+  "line": 16,
+  "field": "transaction_id",
+  "problem": "format d'identifiant invalide"
+ },
+ {
+  "line": 19,
+  "field": "receiver_account",
+  "problem": "émetteur = récepteur"
+ },
+ {
+  "line": 22,
+  "field": "transaction_id",
+  "problem": "doublon dans le fichier"
+ }
+]
