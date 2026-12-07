@@ -44,3 +44,11 @@ def lock_user(db, username: str, until: datetime) -> None:
 def register_success(db, username: str, now: datetime) -> None:
     _col(db).update_one({"username": username},
                         {"$set": {"last_login_at": now, "failed_attempts": 0, "locked_until": None}})
+
+
+def list_users(db) -> list[dict]:
+    return list(_col(db).find({}, PUBLIC_FIELDS).sort("username", 1))
+
+
+def update_user(db, username: str, fields: dict) -> None:
+    _col(db).update_one({"username": username}, {"$set": fields})

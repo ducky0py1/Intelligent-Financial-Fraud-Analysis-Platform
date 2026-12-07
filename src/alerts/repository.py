@@ -129,3 +129,9 @@ def transactions_for_account(db, account_id: str, limit: int = 50) -> list[dict]
 def transaction_stats(db) -> dict:
     col = db[settings.COL_TRANSACTIONS]
     return {"total": col.count_documents({}), "not_synced": col.count_documents({"synced": False})}
+
+
+def alerts_referencing_transaction(db, transaction_id: str) -> list[str]:
+    """Identifiants des alertes qui citent cette transaction (champ tableau `transaction_ids`)."""
+    return [a["alert_id"] for a in db[settings.COL_ALERTS].find({"transaction_ids": transaction_id},
+                                                                {"_id": 0, "alert_id": 1}).sort("alert_id", 1)]
