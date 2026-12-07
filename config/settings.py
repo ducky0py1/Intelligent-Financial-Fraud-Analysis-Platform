@@ -27,10 +27,21 @@ COL_ALERTS = "alerts"
 COL_RUNS = "analysis_runs"
 COL_IMPORTS = "import_logs"
 COL_COUNTERS = "counters"
+COL_USERS = "users"
+COL_AUDIT = "audit_logs"
 
-# --- Rôles (simulation, décision n°9) ---------------------------------------
+# --- Rôles et authentification (décision n°9) -------------------------------
 ROLE_ADMIN = "Administrateur"
 ROLE_ANALYST = "Analyste financier"
+ROLES = (ROLE_ADMIN, ROLE_ANALYST)
+
+AUTH_MAX_FAILED_ATTEMPTS = 5      # échecs consécutifs avant verrouillage
+AUTH_LOCK_MINUTES = 15            # durée du verrouillage temporaire
+SESSION_IDLE_MINUTES = 30         # expiration de la session après inactivité
+PASSWORD_MIN_LENGTH = 8           # + au moins une lettre et un chiffre
+PASSWORD_MAX_BYTES = 72           # limite de bcrypt
+USERNAME_PATTERN = r"^[a-z0-9._-]{3,32}$"
+BCRYPT_ROUNDS = 12                # coût du hachage (abaissé uniquement dans les tests)
 
 # --- Valeurs autorisées pour la validation des transactions -----------------
 ALLOWED_CURRENCIES = {"MAD", "EUR", "USD"}

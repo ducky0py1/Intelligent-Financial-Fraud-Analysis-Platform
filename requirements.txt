@@ -8,6 +8,7 @@ matplotlib==3.11.2
 networkx==3.7
 pillow==13.0.0
 python-dotenv==1.2.3
+bcrypt==5.1.0        # hachage des mots de passe (authentification)
 Faker==40.69.0
 
 # Développement et tests

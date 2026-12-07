@@ -70,10 +70,41 @@ RUNS_SCHEMA = {
     },
 }
 
+USERS_SCHEMA = {  # authentification (décision n°9) : jamais de mot de passe en clair
+    "bsonType": "object",
+    "required": ["username", "password_hash", "role", "active", "created_at", "failed_attempts"],
+    "properties": {
+        "username": {"bsonType": "string", "pattern": settings.USERNAME_PATTERN},
+        "password_hash": {"bsonType": "string", "pattern": "^\\$2[aby]\\$"},  # empreinte bcrypt
+        "role": {"enum": list(settings.ROLES)},
+        "active": {"bsonType": "bool"},
+        "created_at": {"bsonType": "date"},
+        "created_by": {"bsonType": "string"},
+        "last_login_at": {"bsonType": ["date", "null"]},
+        "failed_attempts": {"bsonType": ["int", "long"], "minimum": 0},
+        "locked_until": {"bsonType": ["date", "null"]},
+    },
+}
+
+AUDIT_SCHEMA = {
+    "bsonType": "object",
+    "required": ["timestamp", "action", "actor", "success"],
+    "properties": {
+        "timestamp": {"bsonType": "date"},
+        "action": {"bsonType": "string"},
+        "actor": {"bsonType": "string"},
+        "target": {"bsonType": ["string", "null"]},
+        "success": {"bsonType": "bool"},
+        "details": {"bsonType": "object"},
+    },
+}
+
 VALIDATORS = {
     settings.COL_TRANSACTIONS: TRANSACTIONS_SCHEMA,
     settings.COL_ALERTS: ALERTS_SCHEMA,
     settings.COL_RUNS: RUNS_SCHEMA,
+    settings.COL_USERS: USERS_SCHEMA,
+    settings.COL_AUDIT: AUDIT_SCHEMA,
 }
 
 
@@ -113,6 +144,12 @@ def ensure_indexes(db) -> None:
     runs.create_index([("analysis_id", ASCENDING)], unique=True, name="uniq_analysis_id")
     runs.create_index([("started_at", DESCENDING)], name="started_at_desc")
 
+    db[settings.COL_USERS].create_index([("username", ASCENDING)], unique=True, name="uniq_username")
+
+    audit = db[settings.COL_AUDIT]
+    audit.create_index([("timestamp", DESCENDING)], name="timestamp_desc")
+    audit.create_index([("action", ASCENDING), ("timestamp", DESCENDING)], name="action_timestamp")
+
 
 def init_database(db) -> None:
     ensure_collections(db)
@@ -125,5 +162,6 @@ if __name__ == "__main__":
     database = get_db()
     init_database(database)
     print(f"Base « {database.name} » initialisée : collections {sorted(database.list_collection_names())}")
-    for col in (settings.COL_TRANSACTIONS, settings.COL_ALERTS, settings.COL_RUNS):
+    for col in (settings.COL_TRANSACTIONS, settings.COL_ALERTS, settings.COL_RUNS, settings.COL_USERS,
+                settings.COL_AUDIT):
         print(f"  index {col} : {sorted(database[col].index_information())}")

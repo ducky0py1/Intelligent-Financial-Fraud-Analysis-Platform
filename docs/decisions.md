@@ -13,7 +13,7 @@
 | 6 | Priorités | R1 = moyenne, R2 = moyenne, R3 = élevée ; ≥ 2 règles sur la même entité = élevée | Priorité = niveau d'attention, **jamais une probabilité de fraude** |
 | 7 | Alertes répétées | Chaque exécution est historisée ; chaque alerte porte un `fingerprint` (règle + entité clé) | Permet d'afficher « détectée dans N analyses précédentes » |
 | 8 | Seuils fixes ou configurables | Fixes, dans `config/settings.py` | Pas d'interface d'administration des seuils (hors périmètre) |
-| 9 | Authentification | Simulation des rôles (sélecteur Administrateur / Analyste) ; le contrôle est fait **côté service** | Une vraie authentification est une perspective |
+| 9 | Authentification | **Mise à jour 2026-12-05 (FRAUD-28)** : authentification réelle. Comptes locaux dans `users` (mot de passe haché **bcrypt**, jamais en clair) ; premier administrateur créé par `python -m scripts.create_admin` (mot de passe saisi au clavier) ; verrouillage 15 min après 5 échecs ; message d'échec identique quel que soit le motif ; session expirée après 30 min d'inactivité ; mot de passe ≥ 8 caractères avec une lettre et un chiffre ; journal `audit_logs`. Le rôle est relu en base à chaque rechargement et le contrôle reste **côté service** (`require_role`). *Avant : simulation des rôles par un sélecteur.* | Le sélecteur simulé laissait chacun choisir son rôle. `st.login` (OIDC) écarté : il exige un fournisseur d'identité externe, absent d'un projet pédagogique hors ligne |
 | 10 | Bibliothèque PDF | **ReportLab (Platypus)** | Pur Python, installation identique sur les deux PC. `fpdf2` écarté (tableaux limités), `WeasyPrint` écarté (dépendances système lourdes sous Windows) |
 | 11 | Types de rapports PDF | (a) alerte, (b) analyse ; bonus : (c) liste filtrée, (d) import | Ordre de priorité : (a) → (b) → bonus |
 | 12 | Qui génère quel PDF | Analyste : (a)(b)(c) · Administrateur : (d) uniquement | Respect de la séparation des acteurs |
@@ -26,4 +26,4 @@
 - Identifiants : `TRX…`, `ACC…`, `DEV…`, `BEN…` (données) ; `ALT000001` (alertes), `RUN000001` (analyses), `IMP000001` (imports).
 - Convention du jeu de données : le bénéficiaire `BENxxx` correspond au compte `ACCxxx` (même suffixe).
 - Contrat de sortie des règles : `{rule_code, rule_name, entity_key, entities{accounts,devices,beneficiaries}, transaction_ids, explanation, evidence}` ; aucune mise en forme dans les règles.
-- Branches : `feature/SCRUM-<n>-description` ; commits : `SCRUM-<n> message`.
+- Branches : `feature/FRAUD-<n>-description` ; commits : `FRAUD-<n> message` (clé du projet Jira : FRAUD).
