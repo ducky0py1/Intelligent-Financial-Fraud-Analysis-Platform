@@ -14,5 +14,9 @@ Remplacer `<n>` par le numéro réel de chaque story dans votre projet. Branche 
 | Interface Streamlit | `feature/FRAUD-<n>-streamlit` | `app/`, `tests/test_ui_smoke.py` | `FRAUD-<n> Ajouter l'interface Streamlit` |
 | Documentation | `feature/FRAUD-<n>-docs` | `docs/ai_usage.md`, `docs/handoff_membre_B.md` | `FRAUD-<n> Documenter l'usage de l'IA et la passation` |
 | Authentification (bonus) | `feature/FRAUD-28-authentification` | `src/auth/`, `src/audit/`, `src/services/auth_service.py`, `scripts/create_admin.py`, `app/ui/page_login.py`, `tests/test_auth.py` | `FRAUD-28 Ajouter l'authentification réelle et le journal d'audit` |
+| CRUD administrateur (bonus) | `feature/Zaineb` (branche de travail personnelle) | `src/services/user_admin_service.py`, `src/services/transaction_admin_service.py`, `src/transactions/`, `app/ui/page_admin_*.py`, `app/ui/page_audit.py`, `tests/test_admin_*.py` | `FRAUD-31 Ajouter le CRUD administrateur (utilisateurs, transactions, audit)` |
 
 Smart commit pour clore une story : `FRAUD-<n> #done #comment <texte>` (uniquement si le workflow Jira contient la transition « Done »).
+
+
+> Depuis le 2026-12-07 : une branche de travail par membre (`feature/<prénom>`), plus de branche par story ; la clé Jira reste obligatoire dans chaque message de commit. PR vers `main` ouvertes par chaque membre.

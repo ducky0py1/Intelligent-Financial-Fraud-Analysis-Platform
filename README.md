@@ -40,11 +40,18 @@ streamlit run app/streamlit_app.py
 - Connexions, déconnexions et créations de comptes sont tracées dans `audit_logs`.
 - Paramètres modifiables dans `config/settings.py` (section « Rôles et authentification »).
 
+### Administration (décision n°15)
+Menu **Administrateur** : *Import*, *Transactions*, *Utilisateurs*, *Journal d'audit*, *Règles*.
+- **Utilisateurs** : créer, changer le rôle, désactiver / réactiver, réinitialiser le mot de passe (déverrouille le compte). Pas de suppression ; impossible de se désactiver soi-même ou de retirer le dernier administrateur.
+- **Transactions** : rechercher (identifiant, compte, appareil, bénéficiaire, type, statut, période), créer, modifier, supprimer. Mêmes contrôles que l'import ; `transaction_id` non modifiable ; modification et suppression à confirmer ; les alertes concernées sont signalées (jamais modifiées).
+- Après une modification, la transaction repasse « non synchronisée » : relancer la synchronisation Neo4j puis une analyse. Une suppression n'est pas encore propagée à Neo4j.
+- **Journal d'audit** : connexions, comptes et transactions (lecture seule, filtres par action et auteur).
+
 Jeux d'essai : `transactions.json/.csv` (nominal), `transactions_clean.json` (0 alerte), `transactions_invalid.csv` (rejet avec rapport d'erreurs, voir `invalid_expected_errors.json`), `ground_truth.json` (alertes attendues par scénario).
 
 ## 4. Tests
 ```bash
-python -m pytest -q          # 59 tests (MongoDB simulé en mémoire : aucun serveur requis)
+python -m pytest -q          # 82 tests (MongoDB simulé en mémoire : aucun serveur requis)
 ```
 Exemples de PDF : `python -m scripts.generate_sample_reports` → `docs/samples/`.
 
@@ -55,10 +62,11 @@ Exemples de PDF : `python -m scripts.generate_sample_reports` → `docs/samples/
 | `scripts/` | init MongoDB, création d'un administrateur, génération d'exemples de PDF |
 | `data/` | générateur reproductible + jeux d'essai |
 | `src/auth/`, `src/audit/` | mots de passe (bcrypt), dépôt des utilisateurs, journal d'audit |
+| `src/transactions/` | requêtes de recherche et d'écriture unitaire sur les transactions (CRUD) |
 | `src/ingestion/` | validation et import (rejet complet, journal des imports) |
 | `src/rules/` | moteur + règles (R2 : Membre A ; R1/R3 : Membre B) |
 | `src/alerts/` | priorités, dépôt de requêtes (filtres, stats `$facet`) |
-| `src/services/` | authentification, analyse, rapports, contrôle des rôles |
+| `src/services/` | authentification, administration (utilisateurs, transactions, audit), analyse, rapports, contrôle des rôles |
 | `src/reports/` | PDF purs (dict → bytes), graphiques |
 | `app/` | interface Streamlit |
 | `docs/` | décisions, usage de l'IA, exemples de PDF |

@@ -19,6 +19,7 @@
 | 12 | Qui génère quel PDF | Analyste : (a)(b)(c) · Administrateur : (d) uniquement | Respect de la séparation des acteurs |
 | 13 | Stockage des PDF | Génération à la volée en mémoire ; aucun PDF en base ni dans Git (sauf `docs/samples/`) | Pas de duplication de données ; rapport toujours cohérent avec la base |
 | 14 | Contenu et langue des PDF | Français ; mention « Données fictives » ; avertissement « une alerte ne prouve pas une fraude » | Éviter toute interprétation abusive |
+| 15 | Administration (ajout 2026-12-07, FRAUD-31) | Utilisateurs : création, rôle, désactivation, réinitialisation du mot de passe ; **pas de suppression physique** ; un administrateur ne peut ni se désactiver ni changer son propre rôle ; le dernier administrateur actif est protégé. Transactions : CRUD avec les règles de l'import (`validate_records`) + validateur MongoDB ; `transaction_id` non modifiable ; modification → `synced=false` ; modification et suppression **confirmées** ; alertes jamais modifiées (seulement signalées) ; tout est tracé dans `audit_logs` | Une suppression n'est **pas propagée à Neo4j** (`sync_pending` ne traite que les `MERGE`) : avertissement affiché, à traiter par le Membre B. Seuils toujours fixes (décision n°8) |
 
 ## Conventions techniques
 - Dates stockées en `datetime` dans MongoDB (fichiers d'import en ISO 8601, ex. `2026-11-18T10:30:00`).
