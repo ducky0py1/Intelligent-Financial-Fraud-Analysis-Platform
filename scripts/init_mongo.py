@@ -135,6 +135,7 @@ def ensure_indexes(db) -> None:
     alerts.create_index([("alert_id", ASCENDING)], unique=True, name="uniq_alert_id")
     alerts.create_index([("analysis_id", ASCENDING)], name="analysis_id")
     alerts.create_index([("fingerprint", ASCENDING)], name="fingerprint")
+    alerts.create_index([("transaction_ids", ASCENDING)], name="transaction_ids")  # CRUD : alertes impactées
     alerts.create_index(
         [("rule_code", ASCENDING), ("priority_rank", DESCENDING), ("created_at", DESCENDING)],
         name="rule_priority_created",
